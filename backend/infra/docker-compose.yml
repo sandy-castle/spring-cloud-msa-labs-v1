@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   mysql:
@@ -18,6 +18,16 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
     restart: always
+    networks:
+      - msa-network
+
+  zipkin:
+    image: openzipkin/zipkin:latest
+    container_name: msa-zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - msa-network
 
 volumes:
   mysql-data:

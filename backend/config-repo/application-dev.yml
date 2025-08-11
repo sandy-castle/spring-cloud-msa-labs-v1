@@ -6,11 +6,30 @@ spring:
         format_sql: true
 
 logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%X{traceId:-},%X{spanId:-}] %-5level %logger{36} - %msg%n"
   level:
     com.sesac: DEBUG
     org.springframework.web: DEBUG
     org.hibernate.SQL: DEBUG
+    io.micrometer.tracing: DEBUG
 
 info:
   environment: "Development"
   debug: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metres, tracing,refresh
+  tracing:
+    sampling:
+      probability: 0.2
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+totel:
+  exporter:
+    zipkin:
+      end

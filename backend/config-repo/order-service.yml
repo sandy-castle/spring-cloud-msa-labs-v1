@@ -5,3 +5,26 @@ spring:
     name: order-service
   datasource:
     url: jdbc:mysql://localhost:3307/order_service_db
+
+    ##유저 호출에 대한 회복성 패턴
+resilence4j:
+  circuitbreaker:
+    circuitBreakerAspectOder: 1
+    instances:
+      user-service:
+        sliding-window-type: count-based
+        sliding-window-size: 3
+        minimum-number-of-calls: 3
+        railure-rate-threshold: 50
+        permitted-umber-of-calls-in-half: 2
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, circuitbreakers, circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
+  health:
+      circuitbreakers:
+        enabled: true
